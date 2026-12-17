@@ -236,8 +236,8 @@ actual transactions add --account <id> --data '[{"date":"2026-03-13","amount":-5
 # Add transactions (from file)
 actual transactions add --account <id> --file transactions.json
 
-# Import transactions with reconciliation (deduplication)
-actual transactions import --account <id> --data '[...]' [--dry-run]
+# Preview an import with reconciliation (inline JSON)
+actual transactions import --account <id> --data '[{"date":"2026-03-14","amount":-2500,"payee_name":"Coffee Shop"}]' --dry-run
 
 # Update a transaction
 actual transactions update <id> --data '{"notes":"Updated note"}'
@@ -458,6 +458,24 @@ actual accounts balance <id>
 ```bash
 actual transactions list --account <id> --start 2026-01-01 --end 2026-12-31 --format csv > transactions.csv
 ```
+
+**Preview a transaction import:**
+
+Save a JSON array as `transactions.json`. Use integer cents for amounts.
+
+```json
+[{ "date": "2026-03-14", "amount": -2500, "payee_name": "Coffee Shop" }]
+```
+
+Find the account ID with `actual accounts list`. Replace `<id>` with that ID and run the preview.
+
+```bash
+actual transactions import --account <id> --file transactions.json --dry-run
+```
+
+Check `errors`, `added`, and `updated` in the JSON output. The preview leaves your transactions unchanged. To import the file, repeat the command without `--dry-run`.
+
+See [`importTransactions`](./reference.md#importtransactions) for details on how Actual matches existing transactions. `actual transactions add` skips this check.
 
 **Add a transaction:**
 
