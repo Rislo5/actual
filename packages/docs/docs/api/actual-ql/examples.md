@@ -1,5 +1,13 @@
 # ActualQL Examples
 
+The JavaScript examples use [`q` and `runQuery`](./index.md#running-a-query) from `@actual-app/api`. The [Getting Started guide](../index.md#getting-started) shows how to load a budget. Inside the same async function, get both methods from `api`.
+
+```js
+const { q, runQuery } = api;
+```
+
+In the Actual app's developer console, the corresponding functions are `$q` for `q` and `$query` for `runQuery`.
+
 ## Searching by Month or Year
 
 ActualQL supports various functions to convert data, as well as the ability to convert field data. For example, saying `{ $month: '2021-01-01' }` would come back with the month of `2021-01`. But we need a way to apply that to the `date` field, and we use `$transform` for that.
@@ -20,8 +28,8 @@ You can substitute `$year` to do the same thing for year.
 
 ```js
 (
-  await $query(
-    $q('transactions')
+  await runQuery(
+    q('transactions')
       .filter({
         $and: [
           { date: { $gte: '2020-04-06' } },
@@ -41,8 +49,8 @@ You can substitute `$year` to do the same thing for year.
 
 ```js
 (
-  await $query(
-    $q('transactions')
+  await runQuery(
+    q('transactions')
       .filter({
         $and: [
           { date: { $gte: '2020-04-06' } },
@@ -59,8 +67,8 @@ or
 
 ```js
 (
-  await $query(
-    $q('transactions')
+  await runQuery(
+    q('transactions')
       .filter({
         $and: [
           { date: { $gte: '2020-04-06' } },
@@ -77,8 +85,8 @@ or
 
 ```js
 (
-  await $query(
-    $q('transactions')
+  await runQuery(
+    q('transactions')
       .filter({
         $and: [
           { date: { $gte: '2020-04-06' } },
