@@ -15,7 +15,7 @@ export function readJsonInput(cmdOpts: {
       cmdOpts.file === '-'
         ? readFileSync(0, 'utf-8')
         : readFileSync(cmdOpts.file, 'utf-8');
-    return JSON.parse(content);
+    return JSON.parse(content.replace(/^\uFEFF/, ''));
   }
   throw new Error('Either --data or --file is required');
 }
